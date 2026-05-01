@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PlayerMovementProperties" load_steps=2 format=3 uid="uid://dy7s4qd6ow21s"]
+
+[ext_resource type="Script" path="res://scripts/resources/player/player_movement_properties.gd" id="1_5t5v0"]
+
+[resource]
+script = ExtResource("1_5t5v0")
+gravity = 0.1
+max_fall_speed = 20
+walk_speed = 5.0
+walk_acceleration = 2.0
+walk_friction = 3.0
+run_speed = 7.5
+run_acceleration = 2.0
+crouch_speed = 2.0
+crouch_acceleration = 1.0
+crouch_friction = 3.0
+jump_velocity = 50.0
+air_speed = 5.0
+air_acceleration = 2.0
+air_friction = 2.0

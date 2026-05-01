@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c00xv1mjhfm57"]
+
+[ext_resource type="Script" path="res://scripts/auto_loads/game_manager/game_manager.gd" id="1_83jx3"]
+[ext_resource type="Script" path="res://scripts/auto_loads/game_manager/level_manager.gd" id="2_tg4h4"]
+
+[node name="GameManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_83jx3")
+auto_add_player_to_level = true
+
+[node name="LevelManager" type="Node" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("2_tg4h4")

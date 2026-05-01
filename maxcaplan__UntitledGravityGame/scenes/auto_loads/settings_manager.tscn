@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://qc766bsn8p0k"]
+
+[ext_resource type="Script" path="res://scripts/auto_loads/settings_manager/settings_manager.gd" id="1_iu8wr"]
+[ext_resource type="Script" path="res://scripts/auto_loads/settings_manager/graphics_manager.gd" id="2_csoqw"]
+
+[node name="SettingsManager" type="Node"]
+script = ExtResource("1_iu8wr")
+
+[node name="GraphicsManager" type="Node" parent="."]
+script = ExtResource("2_csoqw")

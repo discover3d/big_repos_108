@@ -1,0 +1,25 @@
+- Make gun less floppy when walking
+  - Apply force at position instead of angular velocity?
+- KFPS _raycast method
+- _get_active_inventory_item
+- Fix bug where gun smoke does not finish emitting when not wielded
+- Apply velocity when stepping off a ledge or landing
+- Fix bug where gun clips through things
+- Make weapon and camera bob with player breathing
+  - Overwatch-like weapon bob https://www.youtube.com/watch?v=7Dga-UqdBR8
+- Head check
+- Melee
+- Dynamic crosshair
+- Fix swimming
+- Different up and down acceleration when jumping
+- Different head bob when jumping
+- Change FOV and crouch height with smoothstep
+- Swimming should make more noise
+- Use shape cast or something instead of ray cast so that a bug doesn't
+  happen where the player gets the wrong step sound when walking along the
+  edge of something floating.
+- Started/stopped floating sounds
+- Disable crouch underwater, flying, jumping
+- Fix inconsistent jumping from water
+- Bonk assist
+- Stop gun clipping and shooting through walls

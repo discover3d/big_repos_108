@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://crgytgwbwd37n"]
+
+[ext_resource type="Shader" path="res://terrain_3d/spatial.gdshader" id="1_usihl"]
+[ext_resource type="Texture2D" uid="uid://cl0pkc3d748pm" path="res://common/ground_026/ao.webp" id="3_7lqsq"]
+[ext_resource type="Texture2D" uid="uid://bwe212jh1axfh" path="res://common/ground_026/albedo.webp" id="3_y5nyk"]
+[ext_resource type="Texture2D" uid="uid://pu4hrtnel5vg" path="res://common/ground_026/normal.webp" id="4_42dd0"]
+[ext_resource type="Texture2D" uid="uid://cbumqle0jto14" path="res://common/ground_026/roughness.webp" id="5_6l3ri"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_usihl")
+shader_parameter/height_scale = 5.0
+shader_parameter/texture_height_normal_smoothing = 5.0
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 2.08165e-12, 2.08165e-12, 2.08165e-12)
+shader_parameter/specular = 0.02
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_texture_channel = Vector4(1, 2.08165e-12, 2.08165e-12, 2.08165e-12)
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/uv1_scale = Vector3(20, 20, 20)
+shader_parameter/uv1_offset = null
+shader_parameter/texture_albedo = ExtResource("3_y5nyk")
+shader_parameter/texture_roughness = ExtResource("5_6l3ri")
+shader_parameter/texture_normal = ExtResource("4_42dd0")
+shader_parameter/texture_ambient_occlusion = ExtResource("3_7lqsq")

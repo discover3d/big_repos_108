@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://s4mj55wya7vi"]
+
+[ext_resource type="Script" path="res://scripts/world/player_spwaner.gd" id="1_b38u4"]
+
+[node name="PlayerSpawner" type="Node3D"]
+script = ExtResource("1_b38u4")

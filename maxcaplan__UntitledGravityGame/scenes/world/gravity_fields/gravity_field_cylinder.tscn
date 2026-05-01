@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwaq68pjj5ye3"]
+
+[ext_resource type="Script" path="res://scripts/debug/gravity_field_cylinder.gd" id="1_8tr6k"]
+
+[node name="GravityFieldCylinder" type="Area3D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_8tr6k")
+shape = null
+gravity_priority = 0
+gravity_group = -1
+gravity_multiplier = 1.0
+invert_gravity = false
+disabled = null
+debug = false
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true

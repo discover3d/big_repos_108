@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://6wf3tdbey3cw"]
+
+[ext_resource type="Script" path="res://scripts/world/gravity_fields/gravity_field_box.gd" id="1_njaha"]
+
+[node name="GravityFieldBox" type="Area3D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_njaha")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true

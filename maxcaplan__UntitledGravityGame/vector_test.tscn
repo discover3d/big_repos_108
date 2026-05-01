@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://chbcg2uco6pj3"]
+
+[ext_resource type="Script" path="res://VectorTest.gd" id="1_8hv3e"]
+[ext_resource type="PackedScene" uid="uid://digymvoeb0io1" path="res://scenes/debug/debug_camera.tscn" id="2_iunls"]
+[ext_resource type="PackedScene" uid="uid://cwaq68pjj5ye3" path="res://scenes/world/gravity_fields/gravity_field_cylinder.tscn" id="3_xytlu"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sk1b0"]
+radius = 1.0
+
+[node name="VectorTest" type="Node3D"]
+script = ExtResource("1_8hv3e")
+
+[node name="DebugCamera" parent="." instance=ExtResource("2_iunls")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.77144)
+control = true
+
+[node name="GravityFieldCylinder" parent="." instance=ExtResource("3_xytlu")]
+unique_name_in_owner = true
+transform = Transform3D(0.502246, 0.759935, -0.412612, -0.834261, 0.551369, 0, 0.227501, 0.344226, 0.910907, 2.00465, 0, 0)
+shape = SubResource("CylinderShape3D_sk1b0")
+gravity_priority = 0
+gravity_group = -1
+gravity_multiplier = 1.0
+invert_gravity = false
+disabled = null
+debug = false
+
+[node name="test_pos" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.88749, 0.499929, -1.2962)

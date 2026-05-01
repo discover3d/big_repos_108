@@ -1,0 +1,34 @@
+[gd_scene load_steps=12 format=3 uid="uid://brupy8i8yl23a"]
+
+[ext_resource type="Script" path="res://basic_npc_3d/basic_npc_3d.gd" id="1_ywx8e"]
+[ext_resource type="PackedScene" uid="uid://cmw147mcgfdh1" path="res://basic_npc_3d/basic_npc_3d.blend" id="2_iqno1"]
+[ext_resource type="AudioStream" uid="uid://dyj8811150sq5" path="res://common/step_sounds/stepdirt_1.wav" id="2_vh63s"]
+[ext_resource type="AudioStream" uid="uid://c2cl56b4rns2u" path="res://common/step_sounds/stepdirt_2.wav" id="3_2ir12"]
+[ext_resource type="AudioStream" uid="uid://7gjj4wse1p7s" path="res://common/step_sounds/stepdirt_3.wav" id="4_2ej73"]
+[ext_resource type="AudioStream" uid="uid://p8tdym4d3gwm" path="res://common/step_sounds/stepdirt_4.wav" id="5_bft3a"]
+[ext_resource type="AudioStream" uid="uid://b6cfvl2uik7t1" path="res://common/step_sounds/stepdirt_5.wav" id="6_lp31a"]
+[ext_resource type="AudioStream" uid="uid://b2mpyratvtim0" path="res://common/step_sounds/stepdirt_6.wav" id="7_i6kem"]
+[ext_resource type="AudioStream" uid="uid://c82ivqgffxq15" path="res://common/step_sounds/stepdirt_7.wav" id="8_tjjjb"]
+[ext_resource type="AudioStream" uid="uid://dndulm7gxgux0" path="res://common/step_sounds/stepdirt_8.wav" id="9_i5xqp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nrn2u"]
+radius = 0.322601
+height = 1.8
+
+[node name="BasicNPC3D" type="CharacterBody3D"]
+script = ExtResource("1_ywx8e")
+step_audio_streams = Array[AudioStream]([ExtResource("2_vh63s"), ExtResource("3_2ir12"), ExtResource("4_2ej73"), ExtResource("5_bft3a"), ExtResource("6_lp31a"), ExtResource("7_i6kem"), ExtResource("8_tjjjb"), ExtResource("9_i5xqp")])
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+radius = 0.32
+max_speed = 4.0
+
+[node name="StepASP" type="AudioStreamPlayer3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_nrn2u")
+
+[node name="Mesh" parent="." instance=ExtResource("2_iqno1")]
+transform = Transform3D(-0.959596, 0, -8.38905e-08, 0, 0.959596, 0, 8.38905e-08, 0, -0.959596, 0, 0, 0)

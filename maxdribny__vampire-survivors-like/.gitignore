@@ -1,0 +1,29 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# OS-Specific
+.DS_Store
+Thumbs.db
+
+# If you have an exported build folder
+
+# Other non-essential caches or log files
+*.log
+
+# Editor backup files
+*.tmp
+*.swap
+*~
+*.autosave
+
+# IDE Specific
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Misc
+README.md

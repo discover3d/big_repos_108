@@ -1,0 +1,119 @@
+[gd_scene load_steps=4 format=3 uid="uid://d126nogwc5ujr"]
+
+[ext_resource type="Script" path="res://scripts/auto_loads/pause_menu/menus/settings/settings_menu.gd" id="1_svp88"]
+[ext_resource type="PackedScene" uid="uid://pav63pv18q1k" path="res://scenes/auto_loads/pause_menu/menus/settings_tabs/settings_tab.tscn" id="2_mik3c"]
+[ext_resource type="PackedScene" uid="uid://c1ijo6pct6ivv" path="res://scenes/auto_loads/pause_menu/menu_slider.tscn" id="2_w8as0"]
+
+[node name="Settings" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_svp88")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="SettingsTabs" type="TabContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Camera" parent="CenterContainer/VBoxContainer/SettingsTabs" instance=ExtResource("2_mik3c")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Graphics" parent="CenterContainer/VBoxContainer/SettingsTabs" instance=ExtResource("2_mik3c")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="CenterContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+
+[node name="Graphics Settings" type="MarginContainer" parent="CenterContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer/TabContainer/Graphics Settings"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/TabContainer/Graphics Settings/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="ResetGraphicsButton" type="Button" parent="CenterContainer/VBoxContainer/TabContainer/Graphics Settings/VBox/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Reset to Defaults"
+
+[node name="Camera Settings" type="MarginContainer" parent="CenterContainer/VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/VBoxContainer/TabContainer/Camera Settings"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SensitivitySlider" parent="CenterContainer/VBoxContainer/TabContainer/Camera Settings/VBox" instance=ExtResource("2_w8as0")]
+unique_name_in_owner = true
+layout_mode = 2
+slider_range = Vector2(1, 100)
+leading_zeros_num = 3
+
+[node name="FovSlider" parent="CenterContainer/VBoxContainer/TabContainer/Camera Settings/VBox" instance=ExtResource("2_w8as0")]
+unique_name_in_owner = true
+layout_mode = 2
+slider_range = Vector2(30, 110)
+leading_zeros_num = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer/TabContainer/Camera Settings/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="ResetCameraButton" type="Button" parent="CenterContainer/VBoxContainer/TabContainer/Camera Settings/VBox/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Reset to Defaults"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back [esc]"
+
+[node name="ApplyButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Apply Settings
+"
+
+[node name="ResetCameraDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+initial_position = 1
+size = Vector2i(349, 100)
+dialog_text = "Reset all camera settings to default values?"
+
+[node name="CancleDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+initial_position = 1
+size = Vector2i(516, 100)
+dialog_text = "You have un-applied settings. Are you sure you want to go back? "

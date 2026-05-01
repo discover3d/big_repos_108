@@ -1,0 +1,365 @@
+[gd_scene load_steps=28 format=3 uid="uid://d3csdfshli5uo"]
+
+[ext_resource type="Script" path="res://scripts/world/level_base.gd" id="1_cqsc3"]
+[ext_resource type="Script" path="res://scripts/world/player_spwaner.gd" id="2_ewyxn"]
+[ext_resource type="PackedScene" uid="uid://dj7fhqk8s17ku" path="res://scenes/world/gravity_fields/gravity_field_sphere.tscn" id="4_2xyg6"]
+[ext_resource type="Environment" uid="uid://d1ms3xf22sdey" path="res://resources/world/main_env.tres" id="4_4di4h"]
+[ext_resource type="PackedScene" uid="uid://6wf3tdbey3cw" path="res://scenes/world/gravity_fields/gravity_field_box.tscn" id="4_s8njd"]
+[ext_resource type="Material" uid="uid://cxdg2ahknmkxq" path="res://resources/world/dark_7_prototype_material.tres" id="5_nwaki"]
+[ext_resource type="Texture2D" uid="uid://c2l77awp41u7o" path="res://assets/textures/world/prototype_grid/Green/texture_08.png" id="5_pqu87"]
+[ext_resource type="PackedScene" uid="uid://cwaq68pjj5ye3" path="res://scenes/world/gravity_fields/gravity_field_cylinder.tscn" id="7_q7eoi"]
+[ext_resource type="Script" path="res://scripts/world/player_kill_zone.gd" id="8_sixmg"]
+[ext_resource type="PackedScene" uid="uid://digymvoeb0io1" path="res://scenes/debug/debug_camera.tscn" id="10_onyya"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hayc"]
+albedo_color = Color(0.32549, 0.729412, 0.270588, 1)
+albedo_texture = ExtResource("5_pqu87")
+uv1_triplanar = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yy0lw"]
+radius = 10.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bewsc"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qyamt"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ga1j"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ymcv"]
+size = Vector3(2, 2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vq4uq"]
+size = Vector3(6, 6, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_okvge"]
+size = Vector3(6, 6, 10)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tx1w3"]
+radius = 10.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ekeeb"]
+size = Vector3(6, 1, 2)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dws3u"]
+height = 20.0
+radius = 15.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_16b4m"]
+height = 20.0
+radius = 9.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u4lwo"]
+height = 12.0
+radius = 9.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n26tr"]
+radius = 10.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_whx4d"]
+height = 10.0
+radius = 10.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q101s"]
+size = Vector3(200, 200, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fv4fs"]
+size = Vector3(150, 150, 150)
+
+[node name="World" type="Node3D" node_paths=PackedStringArray("player_spawns")]
+script = ExtResource("1_cqsc3")
+player_spawns = [NodePath("Stage/PlayerSpawner")]
+
+[node name="Stage" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, -12)
+
+[node name="PlayerSpawner" type="Node3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -11)
+script = ExtResource("2_ewyxn")
+
+[node name="Planets" type="Node3D" parent="Stage"]
+
+[node name="SpherePlanet" type="CSGSphere3D" parent="Stage/Planets"]
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_3hayc")
+
+[node name="GravityFieldSphere" parent="Stage/Planets/SpherePlanet" instance=ExtResource("4_2xyg6")]
+shape = SubResource("SphereShape3D_yy0lw")
+disabled = false
+
+[node name="SpherePlanet2" type="CSGSphere3D" parent="Stage/Planets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.4041)
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_3hayc")
+
+[node name="GravityFieldSphere" parent="Stage/Planets/SpherePlanet2" instance=ExtResource("4_2xyg6")]
+shape = SubResource("SphereShape3D_yy0lw")
+disabled = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Stage/Planets/SpherePlanet2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBox" parent="Stage/Planets/SpherePlanet2/CSGBox3D" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_bewsc")
+gravity_priority = 1
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stage/Planets/SpherePlanet2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 1)
+size = Vector3(1, 2, 1)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBox" parent="Stage/Planets/SpherePlanet2/CSGBox3D2" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_qyamt")
+gravity_priority = 1
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stage/Planets/SpherePlanet2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5, 1)
+size = Vector3(1, 4, 1)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBox" parent="Stage/Planets/SpherePlanet2/CSGBox3D3" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_2ga1j")
+gravity_priority = 1
+
+[node name="Platform" type="Node3D" parent="Stage/Planets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -11)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Stage/Planets/Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+layers = 8
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(2, 1, 6)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBoxTop" parent="Stage/Planets/Platform/CSGBox3D" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_7ymcv")
+gravity_priority = 1
+gravity_group = 0
+
+[node name="GravityFieldBoxBottom" parent="Stage/Planets/Platform/CSGBox3D" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+shape = SubResource("BoxShape3D_7ymcv")
+gravity_priority = 1
+gravity_group = 1
+invert_gravity = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stage/Planets/Platform"]
+layers = 8
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(6, 1, 6)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBoxTop" parent="Stage/Planets/Platform/CSGBox3D2" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_vq4uq")
+gravity_priority = 1
+gravity_group = 0
+
+[node name="GravityFieldBoxBottom" parent="Stage/Planets/Platform/CSGBox3D2" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, -2)
+shape = SubResource("BoxShape3D_okvge")
+gravity_priority = 1
+gravity_group = 1
+invert_gravity = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stage/Planets/Platform"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 2, -5)
+layers = 8
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(6, 1, 6)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBoxTop" parent="Stage/Planets/Platform/CSGBox3D3" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_vq4uq")
+gravity_priority = 1
+gravity_group = 0
+
+[node name="GravityFieldBoxBottom" parent="Stage/Planets/Platform/CSGBox3D3" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+shape = SubResource("BoxShape3D_vq4uq")
+gravity_priority = 1
+gravity_group = 1
+invert_gravity = true
+
+[node name="Sphere" type="CSGSphere3D" parent="Stage/Planets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_3hayc")
+
+[node name="GravityFieldSphere3" parent="Stage/Planets/Sphere" instance=ExtResource("4_2xyg6")]
+shape = SubResource("SphereShape3D_tx1w3")
+gravity_group = 0
+disabled = false
+
+[node name="WalkWay" type="Node3D" parent="Stage/Planets/Sphere"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 1, 5.61254, 0)
+
+[node name="Bridge" type="CSGBox3D" parent="Stage/Planets/Sphere/WalkWay"]
+material_override = ExtResource("5_nwaki")
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(6, 1, 2)
+material = ExtResource("5_nwaki")
+
+[node name="GravityFieldBox" parent="Stage/Planets/Sphere/WalkWay/Bridge" instance=ExtResource("4_s8njd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_ekeeb")
+gravity_priority = 1
+
+[node name="Cylinder" type="CSGCylinder3D" parent="Stage/Planets/Sphere/WalkWay/Bridge"]
+transform = Transform3D(-4.37114e-08, 1, 0, -0.707107, -3.09086e-08, -0.707107, -0.707107, -3.09086e-08, 0.707107, 13, 9.5, 0)
+radius = 10.0
+height = 20.0
+sides = 64
+
+[node name="InnerCylinderSub" type="CSGCylinder3D" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder"]
+operation = 2
+radius = 9.0
+height = 21.0
+sides = 64
+
+[node name="GravityFieldCylinderOuter" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder" instance=ExtResource("7_q7eoi")]
+shape = SubResource("CylinderShape3D_dws3u")
+gravity_priority = 1
+disabled = false
+
+[node name="GravityFieldCylinderInner" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder" instance=ExtResource("7_q7eoi")]
+shape = SubResource("CylinderShape3D_16b4m")
+gravity_priority = 2
+invert_gravity = true
+disabled = false
+
+[node name="BoxSub" type="CSGBox3D" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -5, 0)
+size = Vector3(2, 2, 2)
+
+[node name="BoxSub2" type="CSGBox3D" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -5, 0)
+operation = 2
+size = Vector3(2, 2, 2)
+
+[node name="BoxSub3" type="CSGBox3D" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.53674e-07, 5, 8)
+size = Vector3(2, 2, 2)
+
+[node name="BoxSub4" type="CSGBox3D" parent="Stage/Planets/Sphere/WalkWay/Bridge/Cylinder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -9.5)
+operation = 2
+calculate_tangents = false
+size = Vector3(2, 2, 2)
+
+[node name="CylinderPlanet" type="CSGCylinder3D" parent="Stage/Planets"]
+transform = Transform3D(0.965926, -0.224144, -0.12941, 0, 0.5, -0.866025, 0.258819, 0.836516, 0.482963, -16.6439, 0, 0)
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 4.0
+height = 12.0
+sides = 32
+material = ExtResource("5_nwaki")
+
+[node name="CylinderPlanetGravity" parent="Stage/Planets/CylinderPlanet" instance=ExtResource("7_q7eoi")]
+shape = SubResource("CylinderShape3D_u4lwo")
+disabled = false
+
+[node name="CapsualPlanet" type="Node3D" parent="Stage/Planets"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, -16, 31)
+
+[node name="Graphics" type="CSGCombiner3D" parent="Stage/Planets/CapsualPlanet"]
+material_override = ExtResource("5_nwaki")
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Stage/Planets/CapsualPlanet/Graphics"]
+radius = 5.0
+height = 10.0
+sides = 32
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Stage/Planets/CapsualPlanet/Graphics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+radius = 5.0
+radial_segments = 32
+rings = 24
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="Stage/Planets/CapsualPlanet/Graphics"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+radius = 5.0
+radial_segments = 32
+rings = 24
+
+[node name="Fields" type="Node3D" parent="Stage/Planets/CapsualPlanet"]
+
+[node name="GravityFieldSphere" parent="Stage/Planets/CapsualPlanet/Fields" instance=ExtResource("4_2xyg6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("SphereShape3D_n26tr")
+disabled = false
+
+[node name="GravityFieldCylinder" parent="Stage/Planets/CapsualPlanet/Fields" instance=ExtResource("7_q7eoi")]
+shape = SubResource("CylinderShape3D_whx4d")
+gravity_priority = 1
+disabled = false
+
+[node name="GravityFieldSphere2" parent="Stage/Planets/CapsualPlanet/Fields" instance=ExtResource("4_2xyg6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+shape = SubResource("SphereShape3D_n26tr")
+disabled = false
+
+[node name="Env" type="Node3D" parent="."]
+
+[node name="SunDirectionalLight" type="DirectionalLight3D" parent="Env"]
+transform = Transform3D(-0.665976, -0.0817417, -0.741481, -0.5, 0.786566, 0.362373, 0.553603, 0.612072, -0.564705, 0, 0, 0)
+light_color = Color(1, 0.933333, 0.878431, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env"]
+environment = ExtResource("4_4di4h")
+
+[node name="GlobalGravityField" parent="." instance=ExtResource("4_s8njd")]
+shape = SubResource("BoxShape3D_q101s")
+gravity_priority = -1
+disabled = true
+
+[node name="PlayerKillZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
+collision_layer = 4
+script = ExtResource("8_sixmg")
+invert = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerKillZone"]
+shape = SubResource("BoxShape3D_fv4fs")
+
+[node name="DebugCamera" parent="." instance=ExtResource("10_onyya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2511, 5.53731, 10.0599)
+move_speed = 0.75
+time_scale = 0.1

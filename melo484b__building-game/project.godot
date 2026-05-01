@@ -1,0 +1,164 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=4
+
+_global_script_classes=[ {
+"base": "Building",
+"class": "Blacksmith",
+"language": "GDScript",
+"path": "res://Buildings/Blacksmith.gd"
+}, {
+"base": "Node",
+"class": "Building",
+"language": "GDScript",
+"path": "res://Buildings/Building.gd"
+}, {
+"base": "Building",
+"class": "FishingBoat",
+"language": "GDScript",
+"path": "res://Buildings/FishingBoat.gd"
+}, {
+"base": "Building",
+"class": "House",
+"language": "GDScript",
+"path": "res://Buildings/House.gd"
+}, {
+"base": "Building",
+"class": "HunterShanty",
+"language": "GDScript",
+"path": "res://Buildings/HunterShanty.gd"
+}, {
+"base": "Building",
+"class": "Mine",
+"language": "GDScript",
+"path": "res://Buildings/Mine.gd"
+}, {
+"base": "Building",
+"class": "Shop",
+"language": "GDScript",
+"path": "res://Buildings/Shop.gd"
+}, {
+"base": "Button",
+"class": "ShopButton",
+"language": "GDScript",
+"path": "res://UI/ShopButton.gd"
+}, {
+"base": "Building",
+"class": "Well",
+"language": "GDScript",
+"path": "res://Buildings/Well.gd"
+}, {
+"base": "Building",
+"class": "Woodchop",
+"language": "GDScript",
+"path": "res://Buildings/Woodchop.gd"
+} ]
+_global_script_class_icons={
+"Blacksmith": "",
+"Building": "",
+"FishingBoat": "",
+"House": "",
+"HunterShanty": "",
+"Mine": "",
+"Shop": "",
+"ShopButton": "",
+"Well": "",
+"Woodchop": ""
+}
+
+[application]
+
+config/name="BuildingGame"
+run/main_scene="res://UI/MainMenu.tscn"
+config/icon="res://icon.png"
+
+[autoload]
+
+PlayerResources="*res://Game/PlayerResources.gd"
+WorldNodes="*res://World/WorldNodes.gd"
+
+[display]
+
+window/size/width=480
+window/size/height=290
+window/size/test_width=960
+window/size/test_height=480
+window/stretch/mode="2d"
+window/stretch/aspect="keep"
+
+[global]
+
+size=false
+
+[input]
+
+ui_cancel={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777217,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+ui_focus_next={
+"deadzone": 0.5,
+"events": [  ]
+}
+ui_focus_prev={
+"deadzone": 0.5,
+"events": [  ]
+}
+hide_resources={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":82,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+hide_buttons={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":66,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+l_click={
+"deadzone": 0.5,
+"events": [ Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"button_mask":0,"position":Vector2( 0, 0 ),"global_position":Vector2( 0, 0 ),"factor":1.0,"button_index":1,"pressed":false,"doubleclick":false,"script":null)
+ ]
+}
+r_click={
+"deadzone": 0.5,
+"events": [ Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"button_mask":0,"position":Vector2( 0, 0 ),"global_position":Vector2( 0, 0 ),"factor":1.0,"button_index":2,"pressed":false,"doubleclick":false,"script":null)
+ ]
+}
+place_multiple={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":16777237,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+dev_mode={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":true,"shift":false,"control":true,"meta":false,"command":true,"pressed":false,"scancode":68,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+open_shop={
+"deadzone": 0.5,
+"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt":false,"shift":false,"control":false,"meta":false,"command":false,"pressed":false,"scancode":83,"physical_scancode":0,"unicode":0,"echo":false,"script":null)
+ ]
+}
+
+[layer_names]
+
+2d_physics/layer_2="world"
+
+[mono]
+
+project/assembly_name="BuildingGame"
+
+[physics]
+
+common/enable_pause_aware_picking=true
+
+[rendering]
+
+environment/default_environment="res://default_env.tres"

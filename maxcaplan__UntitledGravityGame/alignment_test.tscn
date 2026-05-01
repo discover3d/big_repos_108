@@ -1,0 +1,187 @@
+[gd_scene load_steps=18 format=3 uid="uid://2dlvprrjsfud"]
+
+[ext_resource type="PackedScene" uid="uid://dj7fhqk8s17ku" path="res://scenes/world/gravity_fields/gravity_field_sphere.tscn" id="1_nj0ew"]
+[ext_resource type="PackedScene" uid="uid://digymvoeb0io1" path="res://scenes/debug/debug_camera.tscn" id="2_64skq"]
+[ext_resource type="PackedScene" uid="uid://6wf3tdbey3cw" path="res://scenes/world/gravity_fields/gravity_field_box.tscn" id="2_xs513"]
+[ext_resource type="Script" path="res://scripts/player/player_move_controller.gd" id="3_l2hqp"]
+[ext_resource type="Environment" uid="uid://d1ms3xf22sdey" path="res://resources/world/main_env.tres" id="3_vg10k"]
+[ext_resource type="Script" path="res://scripts/player/player_gravity_controller.gd" id="4_kski5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c6hbu"]
+radius = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qebvh"]
+albedo_color = Color(0.32549, 0.729412, 0.270588, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8cjx"]
+size = Vector3(2, 2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk87a"]
+size = Vector3(6, 6, 6)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4bmr5"]
+radius = 10.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mkycm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xdxd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.498039)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pk012"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebpk8"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.498039)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hspin"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8usuf"]
+
+[node name="AlignmentTest" type="Node3D"]
+
+[node name="Planets" type="Node3D" parent="."]
+
+[node name="SpherePlanet" parent="Planets" instance=ExtResource("1_nj0ew")]
+shape = SubResource("SphereShape3D_c6hbu")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Planets/SpherePlanet"]
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_qebvh")
+
+[node name="SpherePlanet2" parent="Planets" instance=ExtResource("1_nj0ew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.4041)
+shape = SubResource("SphereShape3D_c6hbu")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Planets/SpherePlanet2"]
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_qebvh")
+
+[node name="Platform" type="Node3D" parent="Planets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -11)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Planets/Platform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+layers = 8
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(2, 1, 6)
+
+[node name="GravityFieldBox1" parent="Planets/Platform/CSGBox3D" instance=ExtResource("2_xs513")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_e8cjx")
+gravity_priority = 1
+gravity_group = 0
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Planets/Platform"]
+layers = 8
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(6, 1, 6)
+
+[node name="GravityFieldBox2" parent="Planets/Platform/CSGBox3D2" instance=ExtResource("2_xs513")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_lk87a")
+gravity_priority = 1
+gravity_group = 0
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Planets/Platform"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 2, -5)
+layers = 8
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+size = Vector3(6, 1, 6)
+
+[node name="GravityFieldBox3" parent="Planets/Platform/CSGBox3D3" instance=ExtResource("2_xs513")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_lk87a")
+gravity_priority = 1
+gravity_group = 0
+
+[node name="BlobPlanet" type="Node3D" parent="Planets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="GravityFieldSphere3" parent="Planets/BlobPlanet" instance=ExtResource("1_nj0ew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+shape = SubResource("SphereShape3D_4bmr5")
+gravity_group = 0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Planets/BlobPlanet/GravityFieldSphere3"]
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_qebvh")
+
+[node name="GravityFieldSphere4" parent="Planets/BlobPlanet" instance=ExtResource("1_nj0ew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+shape = SubResource("SphereShape3D_4bmr5")
+gravity_group = 0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Planets/BlobPlanet/GravityFieldSphere4"]
+use_collision = true
+collision_layer = 4
+collision_mask = 3
+radius = 5.0
+radial_segments = 48
+rings = 24
+material = SubResource("StandardMaterial3D_qebvh")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.88224, -15.7824)
+collision_mask = 4
+floor_snap_length = 1.0
+script = ExtResource("3_l2hqp")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("SphereShape3D_mkycm")
+
+[node name="BodyGraphics" type="MeshInstance3D" parent="CharacterBody3D"]
+material_override = SubResource("StandardMaterial3D_3xdxd")
+mesh = SubResource("CapsuleMesh_pk012")
+
+[node name="HeadGraphics" type="MeshInstance3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.125)
+material_override = SubResource("StandardMaterial3D_ebpk8")
+mesh = SubResource("BoxMesh_hspin")
+
+[node name="GravityController" type="Area3D" parent="CharacterBody3D"]
+collision_mask = 8
+script = ExtResource("4_kski5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/GravityController"]
+shape = SubResource("SphereShape3D_8usuf")
+
+[node name="DebugCamera" parent="." instance=ExtResource("2_64skq")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4, 6, 0)
+control = null
+move_speed = 0.75
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("3_vg10k")
+
+[node name="SunDirectionalLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true

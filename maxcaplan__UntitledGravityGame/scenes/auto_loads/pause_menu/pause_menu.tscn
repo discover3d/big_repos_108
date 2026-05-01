@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://doo8g78njnsuq"]
+
+[ext_resource type="Script" path="res://scripts/auto_loads/pause_menu/pause_menu.gd" id="1_st11r"]
+[ext_resource type="Shader" path="res://assets/shaders/common/blur.gdshader" id="2_7wsdm"]
+[ext_resource type="PackedScene" uid="uid://he8l7w5n0os8" path="res://scenes/auto_loads/pause_menu/menus/main.tscn" id="2_nhmvw"]
+[ext_resource type="Script" path="res://scripts/auto_loads/pause_menu/menu_manager.gd" id="3_fp8jl"]
+[ext_resource type="PackedScene" uid="uid://d126nogwc5ujr" path="res://scenes/auto_loads/pause_menu/menus/settings.tscn" id="5_truci"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ar5v2"]
+shader = ExtResource("2_7wsdm")
+shader_parameter/tint = Color(0.0901961, 0.0901961, 0.121569, 0.509804)
+shader_parameter/strength = 20
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_st11r")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ar5v2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Menus" type="Control" parent="MarginContainer" node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_fp8jl")
+initial_state = NodePath("Main")
+
+[node name="Main" parent="MarginContainer/Menus" node_paths=PackedStringArray("settings_menu") instance=ExtResource("2_nhmvw")]
+layout_mode = 1
+settings_menu = NodePath("../Settings")
+
+[node name="Settings" parent="MarginContainer/Menus" node_paths=PackedStringArray("main_menu") instance=ExtResource("5_truci")]
+layout_mode = 1
+main_menu = NodePath("../Main")

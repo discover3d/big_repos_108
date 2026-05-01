@@ -1,0 +1,89 @@
+[gd_scene load_steps=3 format=3 uid="uid://pjm48db1rqwc"]
+
+[ext_resource type="PackedScene" uid="uid://d2tv5t72jgh7f" path="res://turret_3d/turret.blend" id="1_knoqu"]
+[ext_resource type="PackedScene" uid="uid://bd6sd4pwi04x2" path="res://bullet_spawner_3d/bullet_spawner_3d.tscn" id="2_s2byl"]
+
+[node name="Model" instance=ExtResource("1_knoqu")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+unique_name_in_owner = true
+
+[node name="LegFoot_1" parent="Armature/Skeleton3D" index="0"]
+transform = Transform3D(8.5507e-08, 1.42838e-09, 0.179321, -5.65155e-08, 0.0239642, -1.06883e-08, -0.179321, -7.61983e-09, 1.06884e-07, -5.29819e-08, -0.19667, -3.59921)
+
+[node name="Leg_1_2" parent="Armature/Skeleton3D" index="1"]
+transform = Transform3D(-4.61593e-07, -1.92561e-08, 0.130796, -0.238969, 0.128564, -4.14601e-10, -1.27719, -0.0240551, -3.58842e-08, -5.02646e-08, 0.175309, -2.42078)
+
+[node name="LegFoot_2" parent="Armature/Skeleton3D" index="2"]
+transform = Transform3D(-0.179321, 9.34466e-08, -4.2199e-08, 6.83783e-07, 0.0239642, 8.56298e-09, 4.58759e-08, 1.23407e-09, -0.179321, -3.59921, -0.196673, 9.58218e-07)
+
+[node name="Leg_2_2" parent="Armature/Skeleton3D" index="3"]
+transform = Transform3D(-1.27719, -0.0240551, -5.71063e-08, -0.238969, 0.128564, 3.38796e-08, 6.25344e-07, 5.72511e-08, -0.130796, -2.42078, 0.175309, 3.27669e-07)
+
+[node name="LegFoot_3" parent="Armature/Skeleton3D" index="4"]
+transform = Transform3D(5.7e-09, -6.07063e-09, -0.179321, 9.62008e-07, 0.0239642, -4.54258e-08, 0.179321, -1.30115e-07, 1.63884e-08, -5.29822e-08, -0.196675, 3.59921)
+
+[node name="Leg_3_2" parent="Armature/Skeleton3D" index="5"]
+transform = Transform3D(2.73762e-07, -4.99232e-09, -0.130796, -0.238968, 0.128564, -1.05666e-08, 1.27719, 0.0240551, 2.60467e-08, -5.2982e-08, 0.17531, 2.42078)
+
+[node name="LegFoot_4" parent="Armature/Skeleton3D" index="6"]
+transform = Transform3D(0.179321, -1.26322e-07, 3.90318e-08, 9.28914e-07, 0.0239642, -1.83196e-08, -3.90318e-08, 2.44823e-09, 0.179321, 3.59921, -0.196672, 2.20899e-07)
+
+[node name="Leg_4_2" parent="Armature/Skeleton3D" index="7"]
+transform = Transform3D(1.27719, 0.0240551, 6.63446e-08, -0.238969, 0.128564, -7.09833e-09, -7.74473e-07, -7.79602e-09, 0.130796, 2.42078, 0.17531, 6.13896e-08)
+
+[node name="Base" parent="Armature/Skeleton3D" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38241, 0.598496, 1.19209e-07)
+
+[node name="LegAttachPoint_1" parent="Armature/Skeleton3D" index="9"]
+transform = Transform3D(5.57764e-08, 0, 0.155962, 0, 0.155962, 0, -0.155962, 0, 5.57764e-08, 2.06873e-07, 0.424324, -1.08991)
+
+[node name="LegAttachPoint_2" parent="Armature/Skeleton3D" index="10"]
+transform = Transform3D(-0.155962, 0, 2.35496e-08, 0, 0.155962, 0, -2.35496e-08, 0, -0.155962, -1.08991, 0.424324, -1.19209e-07)
+
+[node name="LegAttachPoint_3" parent="Armature/Skeleton3D" index="11"]
+transform = Transform3D(0, 0, -0.155962, 0, 0.155962, 0, 0.155962, 0, 0, -5.29819e-08, 0.424324, 1.08991)
+
+[node name="LegAttachPoint_4" parent="Armature/Skeleton3D" index="12"]
+transform = Transform3D(0.155962, 0, 2.72693e-08, 0, 0.155962, 0, -2.72693e-08, 0, 0.155962, 1.08991, 0.424324, 1.19209e-07)
+
+[node name="SpinnerCylinder" parent="Armature/Skeleton3D" index="13"]
+transform = Transform3D(0.210725, 0, 0, 0, 0.210725, 0, 0, 0, 0.210725, 0.125855, 1.3647, 1.19209e-07)
+
+[node name="AmmoBox" parent="Armature/Skeleton3D" index="14"]
+transform = Transform3D(0.269598, 1.78405e-24, -1.51004e-17, -7.18438e-24, 0.269598, -9.64157e-08, 1.51004e-17, 9.64157e-08, 0.269598, 0.50399, 2.40358, -0.649245)
+
+[node name="ComputerBox_1" parent="Armature/Skeleton3D" index="15"]
+transform = Transform3D(0.269598, 1.78405e-24, -1.51004e-17, -7.18438e-24, 0.269598, -9.64157e-08, 1.51004e-17, 9.64157e-08, 0.269598, -0.0812582, 2.24021, 0.656138)
+
+[node name="ComputerBox_2" parent="Armature/Skeleton3D" index="16"]
+transform = Transform3D(0.236654, 1.30416e-24, -8.47944e-18, -6.30649e-24, 0.19708, -5.41409e-08, 1.32552e-17, 7.04812e-08, 0.151389, -0.0886883, 2.50982, 0.642363)
+
+[node name="ComputerBox_3" parent="Armature/Skeleton3D" index="17"]
+transform = Transform3D(0.19708, 1.30416e-24, -1.10386e-17, -5.25188e-24, 0.19708, -7.04812e-08, 1.10386e-17, 7.04812e-08, 0.19708, -0.0975489, 2.67209, 0.640198)
+
+[node name="GunBarrel" parent="Armature/Skeleton3D" index="18"]
+transform = Transform3D(0.0785277, -4.39841e-18, -2.00988e-25, -1.85079e-24, -2.94549e-08, -0.0785277, 4.39841e-18, 0.0785277, -2.94549e-08, 0.0209784, 2.19903, -2.21597)
+
+[node name="BulletSpawner3D" parent="Armature/Skeleton3D/GunBarrel" index="1" instance=ExtResource("2_s2byl")]
+unique_name_in_owner = true
+transform = Transform3D(-17.709, -1.54817e-06, 6.76727e-14, -2.69991e-22, -7.74085e-07, -17.709, 1.54817e-06, -17.709, 7.74085e-07, 0, -6.21515, -0.017971)
+is_shooting = true
+
+[node name="GunBody" parent="Armature/Skeleton3D" index="19"]
+transform = Transform3D(-1.73113e-08, 0.145218, 8.65566e-09, -0.145218, -8.65566e-09, -6.92453e-08, -6.05896e-08, -3.0955e-15, 0.145218, 0.219885, 2.02938, -1.06119e-07)
+
+[node name="GunGasTube" parent="Armature/Skeleton3D" index="20"]
+transform = Transform3D(0.0480765, -2.69281e-18, -1.23049e-25, -1.13309e-24, -1.8033e-08, -0.0480764, 2.69281e-18, 0.0480764, -1.8033e-08, 0.0123984, 2.13124, -1.49361)
+
+[node name="GunGasTubeConnector" parent="Armature/Skeleton3D" index="21"]
+transform = Transform3D(0.0975694, -1.82326e-19, -3.09299e-25, -2.29957e-24, -1.22099e-09, -0.120846, 5.46496e-18, 0.00325519, -4.53279e-08, 0.0242497, 2.16596, -1.98281)
+
+[node name="Sensor" parent="Armature/Skeleton3D" index="22"]
+transform = Transform3D(0.269598, 1.78405e-24, -1.51004e-17, -7.18438e-24, 0.269598, -9.64157e-08, 1.51004e-17, 9.64157e-08, 0.269598, -0.304514, 2.31483, -1.02576)
+
+[node name="Sensor_001" parent="Armature/Skeleton3D" index="23"]
+transform = Transform3D(0.269598, 1.78405e-24, -1.51004e-17, -7.18438e-24, 0.269598, -9.64157e-08, 1.51004e-17, 9.64157e-08, 0.269598, -0.304514, 2.31483, -1.02576)
+
+[node name="Spinner" parent="Armature/Skeleton3D" index="24"]
+transform = Transform3D(1, 0, -5.6011e-17, 0, 1, 0, 5.6011e-17, 0, 1, 0.278374, 1.75122, 1.19209e-07)

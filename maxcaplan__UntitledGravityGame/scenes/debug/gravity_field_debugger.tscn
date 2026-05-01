@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://dt5gpsqgv5u48"]
+
+[ext_resource type="Script" path="res://scripts/world/gravity_fields/gravity_field_debugger.gd" id="1_yrw46"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mv2sh"]
+height = 1.3359
+radius = 0.1
+
+[node name="GravityFieldDebugger" type="Area3D"]
+collision_mask = 8
+script = ExtResource("1_yrw46")
+gravity_strength = 10.0
+max_speed = 30.0
+dampening = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.668, 0)
+shape = SubResource("CylinderShape3D_mv2sh")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+radius = 0.1
+height = 1.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, -1, 0)
+size = Vector3(0.1, 0.5, 0.5)

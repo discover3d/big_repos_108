@@ -1,0 +1,67 @@
+[gd_scene load_steps=12 format=3 uid="uid://uauqcyi00q61"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_815cb"]
+[ext_resource type="Script" path="res://scripts/player/player_move_controller.gd" id="2_scn7f"]
+[ext_resource type="Texture2D" uid="uid://bwjxghb1mu2sb" path="res://assets/textures/world/prototype_grid/Purple/texture_08.png" id="3_yyb60"]
+[ext_resource type="Script" path="res://scripts/player/player_camera_controller.gd" id="4_n0wfc"]
+[ext_resource type="Script" path="res://scripts/player/player_gravity_controller.gd" id="5_f4sgu"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4hfxq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4ifaq"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fs20"]
+albedo_texture = ExtResource("3_yyb60")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_w5w15"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6covb"]
+albedo_texture = ExtResource("3_yyb60")
+uv1_triplanar = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_24whp"]
+
+[node name="Player" type="Node3D"]
+process_mode = 1
+script = ExtResource("1_815cb")
+
+[node name="Body" type="CharacterBody3D" parent="."]
+unique_name_in_owner = true
+collision_mask = 6
+wall_min_slide_angle = 0.785398
+floor_constant_speed = true
+platform_floor_layers = 4294901760
+script = ExtResource("2_scn7f")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("SphereShape3D_4hfxq")
+
+[node name="BodyGraphics" type="MeshInstance3D" parent="Body"]
+mesh = SubResource("CapsuleMesh_4ifaq")
+surface_material_override/0 = SubResource("StandardMaterial3D_6fs20")
+
+[node name="Head" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+script = ExtResource("4_n0wfc")
+
+[node name="Camera" type="Camera3D" parent="Body/Head"]
+unique_name_in_owner = true
+
+[node name="HeadGraphics" type="MeshInstance3D" parent="Body/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+mesh = SubResource("BoxMesh_w5w15")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_6covb")
+
+[node name="GravityController" type="Area3D" parent="Body"]
+unique_name_in_owner = true
+collision_mask = 8
+script = ExtResource("5_f4sgu")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="Body/GravityController"]
+shape = SubResource("SphereShape3D_24whp")

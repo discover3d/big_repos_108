@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://pav63pv18q1k"]
+
+[ext_resource type="Script" path="res://scripts/auto_loads/pause_menu/menus/settings/settings_tab.gd" id="1_njp0k"]
+
+[node name="Settings Tab" type="MarginContainer"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_njp0k")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Settings" type="VBoxContainer" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="ResetButton" type="Button" parent="VBox/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Reset to Defaults"

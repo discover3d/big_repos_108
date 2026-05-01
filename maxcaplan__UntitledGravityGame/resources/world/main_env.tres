@@ -1,0 +1,16 @@
+[gd_resource type="Environment" load_steps=4 format=3 uid="uid://d1ms3xf22sdey"]
+
+[ext_resource type="Texture2D" uid="uid://crqpf5u6bwj2p" path="res://assets/textures/world/sky_maps/space_sky.png" id="1_v6n67"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pj8mk"]
+panorama = ExtResource("1_v6n67")
+
+[sub_resource type="Sky" id="Sky_je826"]
+sky_material = SubResource("PanoramaSkyMaterial_pj8mk")
+
+[resource]
+background_mode = 2
+background_energy_multiplier = 2.0
+sky = SubResource("Sky_je826")
+tonemap_mode = 2
+glow_enabled = true

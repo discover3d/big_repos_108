@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1ijo6pct6ivv"]
+
+[ext_resource type="Script" path="res://scripts/auto_loads/pause_menu/menus/settings/setting_control_slider.gd" id="1_bvb8p"]
+[ext_resource type="Texture2D" uid="uid://c5lo1c1plmgme" path="res://assets/textures/ui/icons/undo-icon.png" id="2_d7gry"]
+[ext_resource type="Texture2D" uid="uid://cuvocvv8v5x37" path="res://assets/textures/ui/icons/undo-icon-hover.png" id="3_grweu"]
+
+[node name="MenuSlider" type="HBoxContainer"]
+offset_right = 458.0
+offset_bottom = 26.0
+script = ExtResource("1_bvb8p")
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "name: "
+
+[node name="ResetSpacer" type="Container" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="ResetButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_d7gry")
+texture_hover = ExtResource("3_grweu")
+
+[node name="Slider" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ValueLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "00"
+horizontal_alignment = 1

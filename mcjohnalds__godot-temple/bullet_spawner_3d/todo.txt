@@ -1,0 +1,3 @@
+- emit smoke particle instantly upon firing first bullet
+- manually or automatically low smoke texture transparency firing rates
+- support irregular firing guns e.g sniper, cannon

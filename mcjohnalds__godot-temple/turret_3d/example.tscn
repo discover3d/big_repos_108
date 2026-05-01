@@ -1,0 +1,87 @@
+[gd_scene load_steps=16 format=3 uid="uid://daafdp6kta3qw"]
+
+[ext_resource type="Script" path="res://turret_3d/example.gd" id="1_2nj38"]
+[ext_resource type="PackedScene" uid="uid://mlfaenuxvjrk" path="res://turret_3d/turret_3d.tscn" id="1_uhbio"]
+[ext_resource type="Texture2D" uid="uid://bwe212jh1axfh" path="res://common/ground_026/albedo.webp" id="3_7s5r2"]
+[ext_resource type="Texture2D" uid="uid://cl0pkc3d748pm" path="res://common/ground_026/ao.webp" id="4_xe8n4"]
+[ext_resource type="Texture2D" uid="uid://pu4hrtnel5vg" path="res://common/ground_026/normal.webp" id="5_r86nl"]
+[ext_resource type="Texture2D" uid="uid://cbumqle0jto14" path="res://common/ground_026/roughness.webp" id="6_0epor"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lt8ik"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_4b7ey"]
+sky_material = SubResource("ProceduralSkyMaterial_lt8ik")
+
+[sub_resource type="Environment" id="Environment_7r0gg"]
+background_mode = 2
+sky = SubResource("Sky_4b7ey")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6k3m"]
+albedo_texture = ExtResource("3_7s5r2")
+roughness_texture = ExtResource("6_0epor")
+normal_enabled = true
+normal_texture = ExtResource("5_r86nl")
+ao_enabled = true
+ao_texture = ExtResource("4_xe8n4")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1rl8m"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nt8od"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5dxq"]
+albedo_color = Color(0.435192, 0.435192, 0.435192, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n0xs8"]
+size = Vector3(5, 10, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sjdlw"]
+size = Vector3(5, 10, 5)
+
+[node name="Example" type="Node3D"]
+script = ExtResource("1_2nj38")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7r0gg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.842005, -0.194627, 0.503139, 0, 0.932653, 0.360775, -0.53947, -0.303774, 0.785298, 3.56094, 2.55337, 5.55791)
+current = true
+
+[node name="Turret3D" parent="." instance=ExtResource("1_uhbio")]
+unique_name_in_owner = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+material_override = SubResource("StandardMaterial3D_l6k3m")
+mesh = SubResource("PlaneMesh_1rl8m")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_nt8od")
+
+[node name="Wall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.06788, 9.53676e-07, -7.23033)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 5, 2.08165e-12)
+material_override = SubResource("StandardMaterial3D_k5dxq")
+mesh = SubResource("BoxMesh_n0xs8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 5, 2.08165e-12)
+shape = SubResource("BoxShape3D_sjdlw")

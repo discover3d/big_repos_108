@@ -1,0 +1,92 @@
+[gd_scene load_steps=15 format=3 uid="uid://cmsjup3k3s6w4"]
+
+[ext_resource type="Script" path="res://bullet_spawner_3d/example.gd" id="1_vr5ld"]
+[ext_resource type="Texture2D" uid="uid://bwe212jh1axfh" path="res://common/ground_026/albedo.webp" id="3_nkl6t"]
+[ext_resource type="Texture2D" uid="uid://cl0pkc3d748pm" path="res://common/ground_026/ao.webp" id="4_jfujr"]
+[ext_resource type="Texture2D" uid="uid://pu4hrtnel5vg" path="res://common/ground_026/normal.webp" id="5_4nrof"]
+[ext_resource type="PackedScene" uid="uid://bd6sd4pwi04x2" path="res://bullet_spawner_3d/bullet_spawner_3d.tscn" id="6_00qjy"]
+[ext_resource type="Texture2D" uid="uid://cbumqle0jto14" path="res://common/ground_026/roughness.webp" id="6_8srmn"]
+[ext_resource type="PackedScene" uid="uid://clwgt0c2a2lk" path="res://bullet_spawner_3d/bullet_spawner_3d_example_target.tscn" id="7_og6c0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lt8ik"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_4b7ey"]
+sky_material = SubResource("ProceduralSkyMaterial_lt8ik")
+
+[sub_resource type="Environment" id="Environment_7r0gg"]
+background_mode = 2
+sky = SubResource("Sky_4b7ey")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ub1dj"]
+top_radius = 0.01
+bottom_radius = 0.03
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ok5p3"]
+albedo_texture = ExtResource("3_nkl6t")
+roughness_texture = ExtResource("6_8srmn")
+normal_enabled = true
+normal_texture = ExtResource("5_4nrof")
+ao_enabled = true
+ao_texture = ExtResource("4_jfujr")
+uv1_scale = Vector3(1000, 1000, 1000)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_633yo"]
+size = Vector2(2000, 2000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nt8od"]
+size = Vector3(20, 1, 20)
+
+[node name="Example" type="Node3D"]
+script = ExtResource("1_vr5ld")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7r0gg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.842005, -0.194627, 0.503139, 0, 0.932653, 0.360775, -0.53947, -0.303774, 0.785298, 3.56094, 2.55337, 5.55791)
+current = true
+
+[node name="Gun" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="BulletSpawner3D" parent="Gun" instance=ExtResource("6_00qjy")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.313798)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gun"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0.2)
+mesh = SubResource("CylinderMesh_ub1dj")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+material_override = SubResource("StandardMaterial3D_ok5p3")
+mesh = SubResource("PlaneMesh_633yo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_nt8od")
+
+[node name="Targets" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Target1" parent="Targets" instance=ExtResource("7_og6c0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Target2" parent="Targets" instance=ExtResource("7_og6c0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -100)
+
+[node name="Target3" parent="Targets" instance=ExtResource("7_og6c0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.4717, 0, -500)

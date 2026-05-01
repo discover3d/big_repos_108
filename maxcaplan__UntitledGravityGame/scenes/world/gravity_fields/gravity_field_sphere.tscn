@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://dj7fhqk8s17ku"]
+
+[ext_resource type="Script" path="res://scripts/world/gravity_fields/gravity_field_sphere.gd" id="1_83rol"]
+
+[node name="GravityFieldSphere" type="Area3D"]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_83rol")
+shape = null
+gravity_priority = 0
+gravity_group = -1
+gravity_multiplier = 1.0
+invert_gravity = false
+disabled = null
+debug = false
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true

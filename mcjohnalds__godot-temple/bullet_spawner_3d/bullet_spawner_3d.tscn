@@ -1,0 +1,124 @@
+[gd_scene load_steps=18 format=3 uid="uid://bd6sd4pwi04x2"]
+
+[ext_resource type="Texture2D" uid="uid://8sg30406ftag" path="res://addons/kenney_particle_pack/magic_05.png" id="1_m83q1"]
+[ext_resource type="Script" path="res://bullet_spawner_3d/bullet_spawner_3d.gd" id="1_mn7md"]
+[ext_resource type="Texture2D" uid="uid://g6lgbd2idtjd" path="res://addons/kenney_particle_pack/smoke_08.png" id="1_nv2ht"]
+
+[sub_resource type="Curve" id="Curve_xpoqa"]
+_data = [Vector2(0, 0.249071), 0.0, 0.0, 0, 0, Vector2(0.165854, 1), 0.0, 0.0, 0, 0, Vector2(0.273171, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uvqgh"]
+load_path = "res://.godot/imported/muzzle_02.png-5f7494331d894d23b8317af11bf7cc4a.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fskv"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1.476, 1.381, 1.059, 0)
+albedo_texture = SubResource("CompressedTexture2D_uvqgh")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ad6uc"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owo4w"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1.476, 1.381, 1.059, 0)
+albedo_texture = ExtResource("1_m83q1")
+
+[sub_resource type="Curve" id="Curve_66ik7"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_d05k8"]
+curve = SubResource("Curve_66ik7")
+
+[sub_resource type="Curve" id="Curve_0pqmv"]
+min_value = 2.13163e-14
+max_value = 0.2
+_data = [Vector2(0, 2.13163e-14), 0.0, 0.28, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h2lfb"]
+curve = SubResource("Curve_0pqmv")
+
+[sub_resource type="Curve" id="Curve_uxsuf"]
+_data = [Vector2(0, 0.182156), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y8set"]
+curve = SubResource("Curve_uxsuf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fvevh"]
+lifetime_randomness = 0.19
+angle_max = 360.0
+angle_curve = SubResource("CurveTexture_h2lfb")
+direction = Vector3(2.08165e-12, 1, 2.08165e-12)
+spread = 0.853
+initial_velocity_min = 0.3
+initial_velocity_max = 0.3
+gravity = Vector3(2.08165e-12, 0.3, 2.08165e-12)
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_y8set")
+color = Color(1, 1, 1, 0.235294)
+alpha_curve = SubResource("CurveTexture_d05k8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_etq5v"]
+transparency = 2
+alpha_scissor_threshold = 0.077
+alpha_antialiasing_mode = 0
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.678, 0.678, 0.678, 1)
+albedo_texture = ExtResource("1_nv2ht")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_iwf1b"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_etq5v")
+
+[node name="BulletSpawner3D" type="Node3D"]
+script = ExtResource("1_mn7md")
+muzzle_flash_curve = SubResource("Curve_xpoqa")
+
+[node name="MuzzleFlash1" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-0.752469, 0, -9.02789e-08, 0, 0.433226, 0, 6.57832e-08, 0, -1.03267, -4.14111e-08, 0, 0.381489)
+material_override = SubResource("StandardMaterial3D_0fskv")
+mesh = SubResource("PlaneMesh_ad6uc")
+
+[node name="MuzzleFlash2" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(3.28914e-08, -0.433226, -4.61532e-14, -0.752469, -1.8937e-08, -9.02789e-08, 6.57832e-08, 5.27964e-14, -1.03267, -4.14111e-08, 0, 0.381489)
+material_override = SubResource("StandardMaterial3D_0fskv")
+mesh = SubResource("PlaneMesh_ad6uc")
+
+[node name="MuzzleFlash3" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.491923, 0, -7.49984e-24, -7.49984e-24, -2.15026e-08, -0.491923, 0, 0.491923, -2.15026e-08, -2.07055e-08, 0, 0.0636231)
+material_override = SubResource("StandardMaterial3D_owo4w")
+mesh = SubResource("PlaneMesh_ad6uc")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(0.819316, 0, 0, 0, 0.428312, -0.698448, 0, 0.698449, 0.428311, 0, 0.00569766, 0.0698614)
+amount_ratio = 0.0
+lifetime = 3.0
+randomness = 0.2
+fixed_fps = 60
+visibility_aabb = AABB(-1.62292, -1.09174, -1.68963, 3.18206, 4.79947, 3.20341)
+process_material = SubResource("ParticleProcessMaterial_fvevh")
+draw_pass_1 = SubResource("QuadMesh_iwf1b")
